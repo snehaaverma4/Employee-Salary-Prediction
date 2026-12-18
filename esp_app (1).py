@@ -12,6 +12,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
+from esp_core import predict_salary
+
 st.set_page_config(page_title="Salary Predictor 💼", page_icon="📊", layout="centered")
 
 st.markdown("""
@@ -30,23 +32,9 @@ with col2:
 
 experience = st.slider("📅 Years of Experience", 0, 40, step=1)
 
-# ✅ Move this OUTSIDE the button so it's available globally
-base_salary = {
-    'Software Engineer': 60000,
-    'Data Scientist': 70000,
-    'HR Manager': 50000,
-    'Sales Associate': 45000
-}
-
-multiplier = {
-    'Bachelors': 3000,
-    'Masters': 4000,
-    'PhD': 5000
-}
-
 # 🎯 Prediction block
 if st.button("🚀 Predict Salary"):
-    predicted_salary = base_salary[job_title] + (experience * multiplier[education])
+    predicted_salary = predict_salary(job_title, education, experience)
 
     st.markdown(f"""
         <div style='
@@ -67,7 +55,7 @@ if st.button("🚀 Predict Salary"):
 # 📊 Graph block
 with st.expander("📈 Show Experience vs Salary Trend"):
     exp_range = list(range(0, 31))
-    trend_salary = [base_salary[job_title] + (x * multiplier[education]) for x in exp_range]
+    trend_salary = [predict_salary(job_title, education, x) for x in exp_range]
 
     fig, ax = plt.subplots()
     ax.plot(exp_range, trend_salary, color='#4CAF50', linewidth=2)
